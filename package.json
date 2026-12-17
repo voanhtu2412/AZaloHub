@@ -41,7 +41,6 @@
     "directories": {
       "output": "dist"
     },
-    "electronDist": "node_modules/electron/dist",
     "files": [
       "out/**",
       "resources/**",
