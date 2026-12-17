@@ -1,0 +1,72 @@
+{
+  "name": "azalohub",
+  "version": "0.1.0",
+  "description": "Công cụ đồng bộ bạn bè, nhóm, nhãn Zalo và chạy chiến dịch gửi tin",
+  "main": "./out/main/index.js",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "dist": "electron-vite build && electron-builder --win nsis --x64",
+    "pack": "electron-vite build && electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "read-excel-file": "^9.3.12",
+    "write-excel-file": "^4.1.1",
+    "zca-js": "^2.2.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  },
+  "author": "AZaloHub",
+  "build": {
+    "appId": "com.azalohub.app",
+    "productName": "AZaloHub",
+    "artifactName": "AZaloHub-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "out/**",
+      "resources/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AZaloHub",
+      "language": "1066",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
